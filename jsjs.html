@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ទូទាត់ប្រាក់ - </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            margin-top: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .payment-number {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .payment-number .number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            border-radius: 50%;
+            font-size: 42px;
+            font-weight: 900;
+            color: #1a1a2e;
+            box-shadow: 0 10px 30px rgba(247, 151, 30, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .payment-number .label {
+            display: block;
+            margin-top: 12px;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .qr-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            border: 2px dashed rgba(247, 151, 30, 0.3);
+        }
+
+        .qr-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #ffd200;
+        }
+
+        .qr-section img {
+            width: 250px;
+            height: 250px;
+            border-radius: 12px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .qr-section .scan-text {
+            margin-top: 12px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-section {
+            margin-top: 30px;
+        }
+
+        .form-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #ffd200;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #f7971e;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 15px rgba(247, 151, 30, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: #1a1a2e;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(247, 151, 30, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-message {
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .status-message.success {
+            display: block;
+            background: rgba(46, 213, 115, 0.15);
+            color: #2ed573;
+            border: 1px solid rgba(46, 213, 115, 0.3);
+        }
+
+        .status-message.error {
+            display: block;
+            background: rgba(255, 71, 87, 0.15);
+            color: #ff4757;
+            border: 1px solid rgba(255, 71, 87, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .nav-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot.active {
+            background: #f7971e;
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #ffd200;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #f7971e;
+        }
+
+        .info-box h4 {
+            color: #ffd200;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .back-btn {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: transparent;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="showPage(1)"></div>
+        <div class="nav-dot" onclick="showPage(2)"></div>
+        <div class="nav-dot" onclick="showPage(3)"></div>
+        <div class="nav-dot" onclick="showPage(4)"></div>
+        <div class="nav-dot" onclick="showPage(5)"></div>
+    </div>
+
+    <!-- Page 1: Payment & QR Code -->
+    <div class="page active" id="page1">
+        <div class="header">
+            <h1>Duck king shop</h1>
+            <p>ប្រព័ន្ធទូទាត់ប្រាក់អនឡាញ</p>
+        </div>
+
+        <div class="payment-number">
+            <div class="number">1</div>
+            <span class="label">លេខទូទាត់ប្រាក់</span>
+        </div>
+
+        <div class="qr-section">
+            <h3>📱 ស្កេន QR Code ដើម្បីទូទាត់</h3>
+            <img src="qr.png" alt="QR Code Payment" id="qrImage">
+            <p class="scan-text">បើកកម្មវិធីធនាគារ → ស្កេន QR → បញ្ជាក់ការទូទាត់</p>
+        </div>
+
+        <div class="form-section">
+            <h3>📋 បំពេញព័ត៌មានរបស់អ្នក</h3>
+
+            <div class="form-group">
+                <label>🏦 ឈ្មោះគណនីធនាគារ</label>
+                <input type="text" id="bankName" placeholder="វាយឈ្មោះគណនីធនាគាររបស់អ្នក..." required>
+            </div>
+
+            <div class="form-group">
+                <label>✈️ Username Telegram</label>
+                <input type="text" id="telegramUser" placeholder="@username របស់អ្នក..." required>
+            </div>
+
+            <button class="submit-btn" id="submitBtn" onclick="sendToTelegram()">
+                📤 បញ្ជូន
+            </button>
+
+            <div class="status-message" id="statusMsg"></div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026~2027</p>
+        </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page" id="page2">
+        <h2 class="page-title">📌 ទំព័រទី ២</h2>
+        <div class="info-box">
+            <h4>ព័ត៌មានបន្ថែម</h4>
+            <p>ទំព័រនេះសម្រាប់បង្ហាញព័ត៌មានបន្ថែមអំពីសេវាកម្មរបស់យើង។</p>
+        </div>
+        <button class="back-btn" onclick="showPage(1)">← ត្រឡប់ទៅទំព័រទី ១</button>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page" id="page3">
+        <h2 class="page-title">📌 ទំព័រទី ៣</h2>
+        <div class="info-box">
+            <h4>លក្ខខណ្ឌប្រើប្រាស់</h4>
+            <p>សូមអានលក្ខខណ្ឌប្រើប្រាស់ឱ្យបានច្បាស់មុននឹងប្រើប្រាស់សេវាកម្ម។</p>
+        </div>
+        <button class="back-btn" onclick="showPage(1)">← ត្រឡប់ទៅទំព័រទី ១</button>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="page" id="page4">
+        <h2 class="page-title">📌 ទំព័រទី ៤</h2>
+        <div class="info-box">
+            <h4>ទំនាក់ទំនង</h4>
+            <p>ប្រសិនបើអ្នកមានសំណួរ សូមទាក់ទងមកកាន់ Telegram របស់យើង។</p>
+        </div>
+        <button class="back-btn" onclick="showPage(1)">← ត្រឡប់ទៅទំព័រទី ១</button>
+    </div>
+
+    <!-- Page 5 -->
+    <div class="page" id="page5">
+        <h2 class="page-title">📌 ទំព័រទី ៥</h2>
+        <div class="info-box">
+            <h4>អំពីយើង</h4>
+            <p>MI SOCHEATA ផ្តល់សេវាកម្មទូទាត់ប្រាក់ដ៏ល្អបំផុតសម្រាប់អ្នក។</p>
+        </div>
+        <button class="back-btn" onclick="showPage(1)">← ត្រឡប់ទៅទំព័រទី ១</button>
+    </div>
+
+</div>
+
+<script>
+    // Telegram Bot Configuration
+    const BOT_TOKEN = '9201927907:AAFg32EH8BsW4kqjD8WCFIfBYJRSAvS7sJI';
+    const CHAT_ID = '-1005927446255';
+
+    // Page Navigation
+    function showPage(pageNum) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        // Remove active from all dots
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.classList.remove('active');
+        });
+        // Show selected page
+        document.getElementById('page' + pageNum).classList.add('active');
+        // Activate dot
+        document.querySelectorAll('.nav-dot')[pageNum - 1].classList.add('active');
+    }
+
+    // Send data to Telegram
+    async function sendToTelegram() {
+        const bankName = document.getElementById('bankName').value.trim();
+        const telegramUser = document.getElementById('telegramUser').value.trim();
+        const submitBtn = document.getElementById('submitBtn');
+        const statusMsg = document.getElementById('statusMsg');
+
+        // Validation
+        if (!bankName || !telegramUser) {
+            statusMsg.className = 'status-message error';
+            statusMsg.textContent = '⚠️ សូមបំពេញព័ត៌មានឱ្យបានគ្រប់គ្រាន់!';
+            return;
+        }
+
+        // Disable button
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ កំពុងបញ្ជូន...';
+
+        // Prepare message
+        const message = `
+🔔 <b>ការទូទាត់ប្រាក់ថ្មី!</b>
+
+📋 <b>ព័ត៌មានអ្នកទូទាត់:</b>
+━━━━━━━━━━━━━━━━
+🏦 <b>ឈ្មោះគណនីធនាគារ:</b> ${bankName}
+✈️ <b>Telegram Username:</b> ${telegramUser}
+📅 <b>កាលបរិច្ឆេទ:</b> ${new Date().toLocaleString('km-KH')}
+━━━━━━━━━━━━━━━━
+🔢 <b>លេខទូទាត់:</b> 1
+        `.trim();
+
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.ok) {
+                statusMsg.className = 'status-message success';
+                statusMsg.textContent = '✅ បានបញ្ជូនដោយជោគជ័យ! សូមរង់ចាំការឆ្លើយតប។';
+                document.getElementById('bankName').value = '';
+                document.getElementById('telegramUser').value = '';
+            } else {
+                throw new Error(data.description || 'Unknown error');
+            }
+        } catch (error) {
+            statusMsg.className = 'status-message error';
+            statusMsg.textContent = '❌ មានកំហុស: ' + error.message;
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '📤 បញ្ជូន';
+        }
+    }
+
+    // Allow Enter key to submit
+    document.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendToTelegram();
+        }
+    });
+</script>
+
+</body>
+</html>
